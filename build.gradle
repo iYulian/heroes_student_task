@@ -1,0 +1,10 @@
+plugins { id 'java' }
+repositories { mavenCentral() }
+dependencies {
+    implementation files('libs/heroes_task_lib-1.0-SNAPSHOT.jar')
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+test { useJUnitPlatform() }
+jar { archiveFileName = 'obf.jar'; destinationDirectory = layout.projectDirectory.dir('dist') }
